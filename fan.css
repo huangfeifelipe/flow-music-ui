@@ -1,0 +1,74 @@
+/* First level: a circular stack anchored at the lower edge. */
+#xflight.is-library .fx-browse{background:radial-gradient(ellipse 78% 115% at 50% 94%,color-mix(in srgb,var(--tone) 39%,#142131),#090b10 96%)}
+#xflight.is-library .fx-aura{opacity:.26;filter:blur(8cqw) saturate(1.25)}
+#xflight.is-library .fx-browse:before{background:radial-gradient(ellipse 68% 95% at 50% 48%,transparent 11%,#04050b70 100%)}
+#xflight.is-library .fx-caption{top:15%;gap:.52cqw;width:56%}
+#xflight.is-library .fx-title{font-size:clamp(27px,3.3cqw,58px);font-weight:660;letter-spacing:-.036em;line-height:1.24}
+#xflight.is-library .fx-subtitle{font-size:clamp(13px,1.32cqw,22px);font-weight:470;color:#ffffffae;font-variant-numeric:tabular-nums;letter-spacing:.025em}
+#xflight.is-library .fx-sleeve{top:0;left:50%}
+#xflight.is-library .fx-cover:after{box-shadow:none;background:none}
+#xflight.is-library .fx-puck .fx-cover{background-size:var(--art-fill,cover)!important;background-position:var(--art-origin,center)!important}
+#xflight.is-library .fx-puck .fx-mirror{
+  inset:100.85% 0 auto;height:100%;border-radius:inherit;
+  -webkit-mask-image:linear-gradient(to top,rgba(0,0,0,var(--reflection)),transparent 26%);
+  mask-image:linear-gradient(to top,rgba(0,0,0,var(--reflection)),transparent 26%);
+}
+#xflight.is-library .fx-sleeve:not([aria-current=true]) .fx-mirror{opacity:.76}
+#xflight.is-library .fx-rack:after{background:linear-gradient(90deg,#02030842,transparent 34%,transparent 66%,#02030842)}
+#xflight .fx-up{position:absolute;z-index:3;top:1.65cqw;left:2.5%;gap:4px;border-radius:24px;padding:0 14px 0 10px;min-height:38px;background:#12131538;box-shadow:inset 0 1px 1px #ffffff1a,inset 0 0 0 1px #ffffff0e;font-size:14px;font-weight:530}
+#xflight .fx-up svg{width:17px;height:17px;stroke-width:2.5}
+#xflight .fx-up:hover{background:#ffffff26}
+#xflight .fx-listname{position:absolute;top:1.65cqw;left:50%;translate:-50% 0;max-width:48%;height:38px;display:flex;gap:.85em;align-items:center;font-size:clamp(14px,1.45cqw,22px);pointer-events:none}
+#xflight .fx-listname strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:570}
+#xflight .fx-listname span{white-space:nowrap;font-variant-numeric:tabular-nums;color:#fffa;font-size:.8em}
+#xflight .fx-empty{position:absolute;inset:25% 5% 35%;display:grid;place-items:center;font-size:18px;color:#fffb;pointer-events:none;z-index:2}
+#xflight .fx-sleeve.no-art .fx-cover:not(.fx-mirror):before{content:"♫";font:500 calc(.26 * var(--size))/1 -apple-system,sans-serif;color:#ffffff80;position:absolute;left:50%;top:50%;translate:-50% -50%}
+#xflight:not(.is-library) .fx-browse>.fx-caption{width:82%}
+#xflight .fx-txt{grid-template-columns:minmax(0,1fr)}
+#xflight .fx-caption{grid-template-columns:minmax(0,1fr)}
+#xflight.is-watch .fx-up{left:6%;top:3%;padding:0;min-height:14cqw;width:14cqw}
+#xflight.is-watch .fx-up svg{width:7.7cqw;height:7.7cqw}
+#xflight.is-watch .fx-up span,#xflight.is-watch .fx-listname span{display:none}
+#xflight.is-watch .fx-listname{font-size:5.3cqw;height:13cqw;top:4%;max-width:60%}
+#xflight.is-watch.is-library .fx-caption{width:84%;top:18%}
+#xflight.is-watch.is-library .fx-title{font-size:9.1cqw}
+#xflight.is-watch.is-library .fx-subtitle{font-size:5cqw}
+#xflight.is-watch:not(.is-library) .fx-sleeve{top:42%}
+#xflight.is-watch:not(.is-library) .fx-caption{top:75%;width:90%}
+#xflight.is-watch:not(.is-library) .fx-title{font-size:6.4cqw}
+#xflight.is-watch:not(.is-library) .fx-subtitle{font-size:5cqw}
+#xflight.is-watch:not(.is-library) .fx-bar{display:flex;bottom:2.4%;height:14cqw;width:66%;padding:0 2cqw}
+#xflight.is-watch .fx-bar .fx-open{gap:2cqw;justify-content:center}
+#xflight.is-watch .fx-bar .fx-txt{display:block;max-width:67%;font-size:4.3cqw}
+#xflight.is-watch .fx-txt strong{display:block}
+#xflight.is-watch .fx-bar .fx-skip,#xflight.is-watch .fx-txt small{display:none}
+#xflight.is-watch .fx-bar .fx-toggle{min-width:13cqw}
+@container (max-width:625px){
+ #xflight:not(.is-watch).is-library .fx-caption{top:20%;width:88%;gap:1.4cqw}
+ #xflight:not(.is-watch).is-library .fx-title{font-size:7.3cqw}
+ #xflight:not(.is-watch) .fx-up{top:12px}
+ #xflight:not(.is-watch) .fx-listname{top:12px;max-width:40%;left:46%;font-size:14px}
+ #xflight .fx-listname span{display:none}
+}
+#xflight .fx-controls{gap:clamp(8px,1.9cqw,34px);justify-content:space-between}
+#xflight .fx-controls .fx-mix,#xflight .fx-controls .fx-repeat{width:39px;height:36px;position:relative;border-radius:11px;color:#ffffffc7}
+#xflight .fx-controls .fx-mix svg,#xflight .fx-controls .fx-repeat svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.1}
+#xflight .fx-controls button[aria-pressed="true"]{background:#fffb;color:#17171a}
+#xflight .fx-repeat[data-repeat=one]:after{content:"1";position:absolute;top:50%;left:50%;translate:-50% -50%;font-weight:750;font-size:10px}
+#xflight .fx-volume{position:relative;display:flex;align-items:center;gap:10px;margin-top:1.1cqw}
+#xflight .fx-volume button{width:36px;height:36px;flex-shrink:0;color:#fffd;border-radius:50%}
+#xflight .fx-volume button:hover{background:#fff1}
+#xflight .fx-volume input{width:0;flex:1;height:28px;margin:0;padding:0;appearance:none;background:linear-gradient(90deg,#fffc var(--level),#fff3 var(--level)) center/100% 4px no-repeat}
+#xflight .fx-volume input::-webkit-slider-thumb{appearance:none;width:10px;height:10px;border-radius:50%;background:white}
+#xflight .fx-mute svg{width:19px;height:19px}
+#xflight .fx-mute[aria-pressed=true] .fx-waves,#xflight .fx-mute[aria-pressed=false] .fx-muted{display:none}
+#xflight .fx-native svg{width:23px;height:23px}
+#xflight .fx-tip{position:absolute;right:0;bottom:100%;max-width:277px;padding:17px;font-size:14px;background:#202126;border-radius:18px;box-shadow:0 6px 24px #0006;z-index:4}
+#xflight .fx-tip p{margin:6px 0 13px;line-height:1.5;color:#e0dfe5}
+#xflight .fx-tip .fx-launch{width:100%;border-radius:10px;background:#fff2;font-weight:570}
+#xflight .fx-note{padding-top:1cqw}
+#xflight.is-watch .fx-volume{display:none}
+#xflight.is-watch .fx-controls{gap:0}
+#xflight.is-watch .fx-controls button{width:17cqw;height:20cqw}
+#xflight.is-watch .fx-controls .fx-mix,#xflight.is-watch .fx-controls .fx-repeat{width:15cqw;height:14cqw}
+#xflight.is-watch .fx-controls .fx-mix svg,#xflight.is-watch .fx-controls .fx-repeat svg{width:8.5cqw;height:8.5cqw}

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleName</key><string>Flow Fusion</string>
+<key>CFBundleDisplayName</key><string>Flow Fusion</string>
+<key>CFBundleExecutable</key><string>FlowFusion</string>
+<key>CFBundleIdentifier</key><string>local.flow.mine.fusion</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleVersion</key><string>30</string>
+<key>CFBundleShortVersionString</key><string>2.0.0-beta7</string>
+<key>LSMinimumSystemVersion</key><string>13.0</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSPrincipalClass</key><string>NSApplication</string>
+<key>NSAudioCaptureUsageDescription</key><string>仅在开启实时鼓点的 DJ 视图里分析「音乐」App 的低频强度。音频不会保存或上传。</string>
+<key>NSAppleEventsUsageDescription</key><string>读取歌单、封面、歌词和播放状态，按你的点击控制「音乐」播放。开启联网匹配后，DJ 缺同步歌词时仅向 LRCLIB 查询歌名和歌手。不改资料库。</string>
+</dict></plist>

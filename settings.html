@@ -1,0 +1,21 @@
+<button class="fx-sound" role="switch" aria-label="滑动音效" aria-checked="true">滑动音效<i aria-hidden="true"></i></button>
+<button class="fx-sound fx-vinyl" role="switch" aria-checked="true">3D 黑胶墙<i aria-hidden="true"></i></button>
+<button class="fx-sound fx-particles" role="switch" aria-checked="true">DJ 粒子封面<i aria-hidden="true"></i></button>
+<button class="fx-sound fx-mine" role="switch" aria-checked="true">MineRadio 光带<i aria-hidden="true"></i></button>
+<button class="fx-sound fx-radio" role="switch" aria-label="收音机音效" aria-checked="true">收音机音效<i aria-hidden="true"></i></button>
+<button class="fx-auto fx-sound" role="switch" aria-label="歌单自动续播" aria-checked="true" hidden title="当音乐在歌尾停止时，尝试播放歌单中的下一首">歌单自动续播<i aria-hidden="true"></i></button>
+<button class="fx-online fx-sound" role="switch" aria-label="联网匹配歌词" aria-checked="false" hidden title="仅在 DJ 缺少同步歌词时向 LRCLIB 查询歌名和歌手，对方可见 IP。可随时关闭。">联网匹配歌词<i aria-hidden="true"></i></button>
+<button class="fx-folder" hidden title="自动匹配文件夹内的 LRC 歌词">选择歌词文件夹…</button>
+<button class="fx-forget-folder" hidden title="保留歌词文件，停止自动匹配">断开歌词文件夹</button>
+<div class="fx-audio-options" hidden>
+      <button class="fx-tap" title="按节拍连点校准速度">点按跟拍</button>
+      <button class="fx-meter" aria-pressed="false" title="仅分析音乐 App 低频，需要系统音频权限，不保存音频">实时鼓点</button>
+</div>
+<div class="fx-tuning">
+ <label>画面震动强度 <output>75%</output><input aria-label="画面震动强度设置" class="fx-gain-input" type="range" min="0" max="100" step="1" value="75"></label>
+ <label>玻璃通透度 <output>76%</output><input aria-label="玻璃通透度" type="range" min="0" max="100" step="1" value="76" data-tune="glass"></label>
+ <label>封面大小 <output>31%</output><input aria-label="封面大小" type="range" min="24" max="36" step="1" value="31" data-tune="size"></label>
+ <label>侧面角度 <output>54°</output><input aria-label="侧面角度" type="range" min="48" max="74" value="54" data-tune="angle"></label>
+ <label>倒影浓度 <output>24%</output><input aria-label="倒影浓度" type="range" min="0" max="80" value="24" data-tune="mirror"></label>
+ <label>滑动距离 <output>52%</output><input aria-label="滑动距离" type="range" min="25" max="80" step="1" value="52" data-tune="drag"></label>
+</div>

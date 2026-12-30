@@ -1,0 +1,404 @@
+#xflight .fx-impact{position:absolute;inset:0;z-index:1;opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .24s,visibility 0s .24s;background:radial-gradient(ellipse 67% 86% at 50% 46%,#020a1670,#020610c4)}
+#xflight .fx-impact canvas{width:100%;height:100%;display:block}
+#xflight .fx-impact strong{position:absolute;left:50%;top:46%;translate:-50% -50%;color:white;width:89%;
+  text-align:center;line-height:1.07;letter-spacing:-.046em;font-weight:730;font-size:var(--font);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 2px 20px #040711bc,0 0 38px #080f19a8}
+#xflight .fx-listname{z-index:2}
+#xflight .fx-rack{transition:opacity .23s ease-out}
+#xflight.in-impact .fx-impact{opacity:1;visibility:visible;transition:opacity .16s}
+#xflight.in-impact .fx-rack,#xflight.in-impact .fx-caption{opacity:0}
+#xflight.in-impact .fx-caption{pointer-events:none}
+#xflight .fx-visual{height:81%;min-width:40px;aspect-ratio:1;border-radius:50%}
+#xflight .fx-visual svg{width:48%;height:auto;stroke-width:2.2}
+#xflight .fx-visual:hover{background:#ffffff16}
+#xflight .fx-visual[aria-pressed=true]{background:#ffffff2a;box-shadow:inset 0 0 0 1px #fff2}
+#xflight:not(.is-watch) .fx-bar:has(.fx-visual:not([hidden])){width:clamp(336px,38cqw,575px)}
+#xflight.is-watch:not(.is-library) .fx-bar:has(.fx-visual:not([hidden])){width:81%}
+#xflight.is-watch .fx-visual{min-width:12cqw;height:90%}
+#xflight.is-watch .fx-impact strong{font-size:max(6.2cqw,var(--font))}
+#xflight .fx-impact canvas{position:relative}
+#xflight .fx-pulse{position:absolute;inset:0;will-change:transform,opacity;
+  background:radial-gradient(ellipse 47% 66% at 50% 46%,transparent 36%,#effbff4a 67%,transparent 96%),
+    radial-gradient(ellipse 71% 57% at 50% 46%,#f2ffff3d,transparent 78%)}
+/* Keep the same glass surface and fixed midpoint throughout the expansion. */
+#xflight .fx-bar{
+  transition:width .51s cubic-bezier(.2,.82,.18,1),max-width .51s cubic-bezier(.2,.82,.18,1);
+  max-width:93%;white-space:nowrap
+}
+#xflight.in-impact:not(.is-watch) .fx-bar:has(.fx-visual:not([hidden])){width:min(86cqw,1120px)}
+#xflight .fx-dj-track,#xflight .fx-tempo,#xflight .fx-dj-prev{display:none}
+#xflight.in-impact .fx-bar .fx-open{min-width:0;overflow:hidden}
+#xflight.in-impact .fx-bar .fx-txt{overflow:hidden}
+#xflight.in-impact .fx-dj-prev{display:flex;height:84%;aspect-ratio:1;border-radius:50%;flex:none}
+#xflight .fx-dj-prev svg{width:50%;height:50%;fill:currentColor;stroke:none}
+#xflight .fx-dj-prev:hover{background:#ffffff18}
+#xflight.in-impact .fx-tempo{display:flex;align-items:center;gap:5px;margin:0 1.1cqw}
+#xflight .fx-tempo button{border-radius:24px;min-height:34px;padding:0 11px;font-size:13px;
+  background:#ffffff12;box-shadow:inset 0 0 0 1px #ffffff23;color:#ffffffe0;font-variant-numeric:tabular-nums}
+#xflight .fx-tempo button[aria-pressed=true]{background:#fffd;color:#13151c}
+#xflight.in-impact .fx-dj-track{display:flex;align-items:center;gap:10px;margin:0 .75cqw;flex:1.2;min-width:0;
+  font-size:clamp(12px,1.2cqw,16px);font-variant-numeric:tabular-nums;color:#ffffffc9}
+#xflight .fx-dj-track input{appearance:none;flex:1;width:0;min-width:0;margin:0;cursor:pointer;height:28px;
+  background:linear-gradient(90deg,#fff var(--elapsed),#fff4 var(--elapsed)) left center/100% 4px no-repeat}
+#xflight .fx-dj-track input::-webkit-slider-thumb{appearance:none;width:10px;height:10px;border-radius:50%;background:#fff}
+#xflight.in-impact .fx-tempo,#xflight.in-impact .fx-dj-prev,#xflight.in-impact .fx-dj-track{
+  animation:flowReveal .34s .12s backwards cubic-bezier(.2,.8,.18,1)}
+@keyframes flowReveal{from{opacity:0;scale:.93}to{opacity:1;scale:1}}
+@container (max-width:910px){
+ #xflight.in-impact .fx-tempo{position:absolute;bottom:calc(100% + 10px);left:50%;translate:-50% 0;margin:0}
+ #xflight.in-impact:not(.is-watch) .fx-bar:has(.fx-visual:not([hidden])){width:93cqw}
+}
+@container (max-width:595px){
+ #xflight.in-impact .fx-dj-track{display:none}
+ #xflight.in-impact .fx-dj-prev{display:none}
+ #xflight:not(.is-watch) .fx-bar:has(.fx-visual:not([hidden])){width:80cqw}
+}
+#xflight.is-watch.in-impact .fx-bar:has(.fx-visual:not([hidden])){width:93%;max-width:93%}
+#xflight.is-watch .fx-tempo{gap:1.6cqw}
+#xflight.is-watch .fx-tempo button{font-size:4cqw;min-height:10cqw;padding:0 3cqw}
+#xflight.is-watch.in-impact .fx-bar .fx-skip{display:flex;min-width:12cqw;height:90%}
+#xflight.is-watch.in-impact .fx-bar .fx-open{justify-content:flex-start}
+/* Lyric stage and its one-button pulse selector. */
+#xflight.in-impact .fx-bar .fx-tempo{position:relative;left:auto;bottom:auto;translate:none;flex:none;margin:0 .22cqw}
+#xflight .fx-bar .fx-tempo button{width:38px;height:38px;min-width:38px;padding:0;border-radius:50%;background:transparent;box-shadow:none}
+#xflight .fx-bar .fx-tempo button:hover{background:#ffffff1c}
+#xflight .fx-beat-style svg{width:22px;height:22px;stroke-width:2.1}
+#xflight .fx-effect-label{position:absolute;bottom:calc(100% + 21px);left:50%;translate:-50% 0;opacity:0;
+  color:white;font-size:13px;background:#0a101caf;border:1px solid #fff1;border-radius:30px;padding:6px 13px;pointer-events:none}
+#xflight .fx-audio-options{display:flex;gap:4px}
+#xflight .fx-audio-options button{flex:1;padding:0 8px;justify-content:center;background:#ffffff12}
+#xflight .fx-audio-options .fx-meter[aria-pressed=true]{color:#85ffbd}
+#xflight .fx-impact[data-effect="1"] .fx-pulse{background:radial-gradient(ellipse at 50% 46%,transparent 20%,#76dfff85 38%,transparent 43%,#4280c468 58%,transparent 74%)}
+#xflight .fx-impact[data-effect="2"] .fx-pulse{background:linear-gradient(118deg,transparent 12%,#a680ffa3 35%,transparent 57%,#8affef87 82%,transparent)}
+#xflight .fx-impact[data-effect="3"] .fx-pulse{background:radial-gradient(ellipse at 50% 46%,transparent 21%,#ffaf566b 51%,transparent 80%)}
+#xflight .fx-impact.has-lyrics strong{display:none}
+#xflight .fx-impact canvas{transition:opacity .32s}
+#xflight .fx-impact.has-lyrics canvas{opacity:.19}
+#xflight .fx-lines{position:absolute;top:14%;left:5%;width:90%;height:63%;overflow:hidden;
+  mask-image:linear-gradient(transparent,#0009 17%,black 37% 63%,#0009 83%,transparent)}
+#xflight .fx-lines>div{height:100%;display:grid;grid-template-rows:repeat(7,minmax(0,1fr))}
+#xflight .fx-lyrics-tools{display:none}
+#xflight.in-impact .fx-lyrics-tools{display:flex;align-items:center;position:absolute;top:78%;left:50%;translate:-50% -50%;z-index:3;gap:10px;
+  font-size:12px;font-weight:510;color:#fffa;white-space:nowrap}
+#xflight .fx-lyric-note:empty{display:none}
+#xflight .fx-lyrics-tools button{padding:5px 11px;background:#fff1;border:1px solid #fff1;border-radius:28px}
+#xflight .fx-lyrics-tools button:hover{background:#fff2;color:#fff}
+#xflight.is-watch .fx-bar .fx-tempo button{width:11cqw;min-width:11cqw;height:11cqw;min-height:11cqw}
+#xflight.is-watch .fx-beat-style svg{width:7cqw;height:7cqw}
+#xflight.is-watch .fx-lyrics-tools{font-size:3.8cqw}
+/* The order toggle is reachable from both forms of the glass strip. */
+#xflight .fx-bar .fx-order{flex:none;aspect-ratio:1;height:81%;min-width:40px;border-radius:50%;transition:background .18s,transform .16s}
+#xflight .fx-order svg{width:49%;height:49%;stroke-width:2.05;fill:none}
+#xflight .fx-order:hover{background:#ffffff1c}
+#xflight .fx-order[aria-pressed=true]{background:linear-gradient(140deg,#ffffff42,#ffffff20);box-shadow:inset 0 0 0 1px #ffffff24}
+#xflight .fx-order[aria-pressed=true] path:first-child,#xflight .fx-order[aria-pressed=false] path:last-child{display:none}
+#xflight .fx-bar .fx-open{min-width:0;overflow:hidden}
+#xflight:not(.in-impact):not(.is-watch) .fx-bar:has(.fx-order){width:clamp(380px,42cqw,620px)}
+#xflight.is-watch .fx-bar .fx-order{height:90%;min-width:12cqw}
+@container (max-width:420px){
+ #xflight.in-impact .fx-bar .fx-open i{display:none}
+ #xflight.in-impact .fx-bar .fx-txt{max-width:100%}
+}
+/* One playback surface, including when Music is paused. */
+#xflight.is-library .fx-queue,#xflight.is-library .fx-controls,#xflight.is-library .fx-volume{display:none}
+#xflight .fx-queue{height:38px;width:38px;border-radius:50%;background:#0e11173d;box-shadow:inset 0 1px 1px #fff4,inset 0 0 0 1px #fff2}
+#xflight .fx-queue[aria-expanded=true]{background:#fff;color:#23282c}
+#xflight .fx-queue svg{width:19px}
+#xflight .fx-songs{inset:10% 2% auto auto;max-height:68%;width:min(405px,96%);padding:6px 16px;border:1px solid #fff2;border-radius:22px;z-index:7;box-shadow:0 16px 35px #0c0e2335}
+#xflight.is-watch .fx-songs{top:16%;max-height:65%;font-size:4.6cqw}
+#xflight .fx-songs button:last-child{border-bottom:0}
+#xflight .fx-modes .fx-volume button,#xflight .fx-modes .fx-controls button{padding:0;justify-content:center}
+#xflight .fx-modes .fx-controls{gap:18px}
+#xflight .fx-modes .fx-volume{margin:0}
+#xflight .fx-modes .fx-tip{top:0;bottom:auto;z-index:2;max-width:100%;background:#252a34}
+#xflight .fx-action-note{position:absolute;bottom:22%;left:50%;translate:-50% 0;max-width:90%;font-size:14px;white-space:nowrap;border-radius:24px;background:#141821d6;color:white;padding:9px 18px;z-index:6}
+#xflight.in-impact .fx-rack,#xflight.in-impact .fx-caption{pointer-events:none;visibility:hidden;transition:opacity .32s,visibility 0s .32s}
+#xflight.in-impact .fx-lines{pointer-events:auto;touch-action:none;user-select:none;overscroll-behavior:contain;z-index:2}
+#xflight .fx-lines button{
+  font-size:clamp(15px,min(2.55cqw,4.2vh),40px);font-weight:610;letter-spacing:-.018em;line-height:1.12;
+  width:100%;height:100%;margin:0;min-height:0;padding:0 2%;white-space:normal;text-align:center;
+  transition:opacity .32s,scale .39s cubic-bezier(.2,.8,.21,1);opacity:.5
+}
+#xflight .fx-lines button span{max-width:97%;overflow:hidden;max-height:100%;text-wrap:balance;overflow-wrap:anywhere;text-shadow:0 3px 20px #060a273d}
+#xflight .fx-lines button[aria-current=true]{opacity:1;font-weight:735;letter-spacing:-.023em;scale:1.13}
+#xflight .fx-lines button[aria-current=true] span{
+  background:linear-gradient(95deg,#fff calc(var(--sung,0%) - 5%),#ffffffb0 calc(var(--sung,0%) + 6%));
+  background-clip:text;-webkit-background-clip:text;color:transparent;max-width:88%
+}
+#xflight .fx-lines button[aria-hidden=true]{pointer-events:none;opacity:0}
+#xflight .fx-lines button:hover,#xflight .fx-lines button.peek{opacity:1}
+#xflight .fx-lines button.peek{scale:1.05}
+#xflight .fx-lines button:active{scale:.97}
+#xflight .fx-impact.reading+.fx-lyrics-tools{opacity:1!important;pointer-events:auto!important}
+#xflight .fx-lyrics-tools .fx-follow{background:#f4f6feeb;color:#181c24}
+#xflight .fx-lyrics-tools button{min-height:30px;transition:background .2s,scale .25s}
+#xflight .fx-lyrics-tools button:active{scale:.96}
+#xflight .fx-browse .fx-bar{
+  transition:width .67s cubic-bezier(.19,.79,.17,1),max-width .67s cubic-bezier(.19,.79,.17,1),
+    translate .47s cubic-bezier(.18,.74,.21,1),opacity .36s ease,scale .47s cubic-bezier(.2,.73,.18,1);
+  transform-origin:50% 100%
+}
+#xflight:not(.is-watch).bar-away .fx-browse .fx-bar:not(:hover):not(:active):not(:has(:focus-visible)){translate:0 9px;scale:.98}
+#xflight .fx-bar button{transition:background-color .28s,transform .3s cubic-bezier(.2,.8,.18,1),color .22s}
+#xflight .fx-bar button:not(.fx-open):hover{background-color:#ffffff19}
+#xflight .fx-bar button:not(.fx-open):active{transform:scale(.89);transition-duration:.085s}
+#xflight .fx-bar .fx-dj-prev,#xflight .fx-bar .fx-skip,#xflight .fx-bar .fx-toggle{
+  display:flex;flex:none;border-radius:50%;height:82%;min-width:40px;aspect-ratio:1
+}
+#xflight .fx-bar .fx-dj-prev svg,#xflight .fx-bar .fx-skip svg{width:48%;height:48%}
+#xflight .fx-dj-track{transition:opacity .33s ease,flex-grow .6s cubic-bezier(.19,.79,.17,1),margin .56s ease}
+#xflight:not(.in-impact) .fx-dj-track{display:flex;overflow:hidden;flex:0 1 0;opacity:0;visibility:hidden;min-width:0}
+#xflight.in-impact .fx-dj-track{flex:1.15 1 0;min-width:0}
+#xflight .fx-dj-track span{min-width:3.25em;text-align:right}
+#xflight .fx-dj-track input{
+  --rail:4px;background:linear-gradient(90deg,#fffe 0 var(--elapsed),#ffffff40 var(--elapsed) 100%) left center/100% var(--rail) no-repeat;
+  transition:background-size .25s;outline-offset:4px
+}
+#xflight .fx-dj-track input:hover,#xflight .fx-dj-track input:active{--rail:6px}
+#xflight .fx-dj-track input::-webkit-slider-thumb{scale:.76;transition:scale .26s cubic-bezier(.17,.8,.22,1.2);box-shadow:0 1px 5px #0002}
+#xflight .fx-dj-track input:hover::-webkit-slider-thumb{scale:1.25}
+#xflight .fx-dj-track input:active::-webkit-slider-thumb{scale:1.48}
+#xflight:not(.in-impact):not(.is-watch) .fx-bar:has(.fx-order){width:clamp(414px,46cqw,655px)}
+#xflight.is-watch:not(.is-library) .fx-bar:has(.fx-visual){width:94%;max-width:94%}
+#xflight.is-watch .fx-bar .fx-dj-prev,#xflight.is-watch .fx-bar .fx-skip,#xflight.is-watch .fx-bar .fx-toggle{height:91%;min-width:12cqw}
+#xflight.is-watch .fx-bar .fx-open{min-width:0}
+#xflight.is-watch .fx-lines button{font-size:5.35cqw}
+#xflight.is-watch .fx-lines{left:1%;width:98%;height:57%;top:16%}
+#xflight.is-watch .fx-lyrics-tools{gap:4px;top:76%}
+@container(max-width:650px){
+ #xflight.in-impact .fx-bar .fx-dj-track{display:none}
+ #xflight .fx-bar .fx-txt small{display:none}
+ #xflight .fx-bar .fx-dj-prev,#xflight .fx-bar .fx-skip,#xflight .fx-bar .fx-toggle{min-width:35px;height:75%}
+ #xflight .fx-bar .fx-order,#xflight .fx-bar .fx-visual{min-width:33px;height:72%}
+ #xflight .fx-bar .fx-open{gap:4px}
+ #xflight .fx-browse .fx-listname{max-width:37%;left:43%}
+}
+@media(prefers-reduced-motion:reduce){
+ #xflight .fx-browse .fx-bar,#xflight .fx-lines button,#xflight .fx-impact,#xflight .fx-bar *{transition:none!important;animation:none!important}
+ #xflight .fx-lines button[aria-current=true] span{color:#fff;background:none}
+}
+#xflight .fx-lyrics-tools button{background:linear-gradient(135deg,#ffffff21,#ffffff08),#10142091;box-shadow:inset 0 1px 0 #fff3,0 3px 15px #0b0e2226;color:#fff;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+#xflight .fx-lyrics-tools .fx-follow{background:#fafafbe6;color:#181c24}
+#xflight .fx-lyrics-tools button:hover{background-color:#23283acc;color:#fff}
+#xflight .fx-bar .fx-lyric-toggle{flex:none;aspect-ratio:1;height:81%;min-width:40px;border-radius:50%;position:relative}
+#xflight .fx-lyric-toggle svg{width:51%;height:51%;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round}
+#xflight .fx-lyric-toggle[aria-pressed=true]{background:#f7f8ffe8;color:#222434;box-shadow:inset 0 1px 1px #fff,0 2px 12px #09112522}
+#xflight .fx-bar .fx-lyric-toggle[aria-pressed=true]:hover{background-color:#fff}
+#xflight:not(.in-impact):not(.is-watch) .fx-bar:has(.fx-order){width:clamp(455px,50cqw,700px)}
+#xflight .fx-impact .fx-ink{position:absolute;inset:11% 1% 20%;width:98%;height:69%;padding:0;z-index:3;pointer-events:auto;background:transparent;border-radius:12px}
+#xflight .fx-impact .fx-ink canvas{width:100%;height:100%;opacity:1;position:static;filter:drop-shadow(0 3px 12px #0b0a1899)}
+#xflight .fx-impact.writing>canvas{opacity:.24}
+#xflight .fx-impact.writing .fx-lines,#xflight .fx-impact.writing strong{visibility:hidden;pointer-events:none}
+#xflight .fx-impact.writing .fx-ink{background:radial-gradient(ellipse,#08112337,transparent 70%)}
+#xflight .fx-impact .fx-lines{transition:opacity .38s,visibility .25s}
+#xflight .fx-impact.writing .fx-lines{opacity:0;transition:none}
+#xflight.is-watch .fx-bar .fx-lyric-toggle{height:90%;min-width:12cqw}
+#xflight.is-watch.in-impact .fx-bar .fx-visual{display:none}
+@container(max-width:620px){
+ #xflight .fx-bar .fx-lyric-toggle{min-width:33px;height:72%}
+ #xflight.in-impact .fx-bar .fx-visual{display:none}
+}
+@media(prefers-reduced-motion:reduce){#xflight .fx-impact .fx-lines{transition:none}}
+#xflight .fx-impact.sample-lyrics+.fx-lyrics-tools{opacity:1!important;pointer-events:auto!important}
+#xflight .fx-impact.sample-lyrics+.fx-lyrics-tools .fx-lyric-note{font-size:12px;color:#ffffffe0;background:#09132d55;border-radius:20px;padding:5px 11px}
+#xflight .fx-impact.sample-lyrics.writing+.fx-lyrics-tools .fx-lyric-note{visibility:hidden}
+#xflight .fx-lyrics-tools{max-width:98%;justify-content:center;flex-wrap:wrap;row-gap:4px}
+@container(max-width:540px){
+ #xflight .fx-lyrics-tools:has(.fx-pick-lyrics:not([hidden])) .fx-lyric-note{width:100%;text-align:center}
+ #xflight .fx-lyrics-tools button{padding:3px 7px}
+ #xflight .fx-lyrics-tools{font-size:11px;gap:3px}
+}
+#xflight.is-watch .fx-lyrics-tools .fx-pick-lyrics{display:none}
+#xflight.in-impact .fx-browse{touch-action:pan-y}
+#xflight .fx-browse .fx-bar .fx-lyric-toggle svg{pointer-events:none}
+/* Keep the reading column outside the particle canvas. */
+#xflight .fx-impact-gain{display:flex;align-items:center;gap:6px;min-width:0;cursor:pointer;margin:0 .7cqw 0 0}
+#xflight .fx-impact-gain input{--power:75%;appearance:none;-webkit-appearance:none;cursor:pointer;width:clamp(52px,6.7cqw,99px);height:34px;margin:0;outline-offset:1px;
+  background:linear-gradient(90deg,#fffe var(--power),#ffffff44 var(--power)) left center/100% 3px no-repeat}
+#xflight .fx-impact-gain input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:10px;height:10px;border-radius:50%;background:white;box-shadow:0 1px 5px #0004}
+#xflight .fx-impact-gain input::-moz-range-thumb{width:10px;height:10px;border:0;border-radius:50%;background:white}
+#xflight .fx-impact-gain output{font-size:11px;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:#ffffffda;width:3.4ch;text-align:right}
+#xflight.is-watch .fx-impact-gain{display:none}
+#xflight .fx-action-note{white-space:normal;max-width:85%;width:max-content;text-align:center}
+@container(max-width:785px){#xflight .fx-impact-gain{display:none}}
+@container(min-width:610px){
+ #xflight.in-impact:not(.is-watch) .fx-bar:has(.fx-visual:not([hidden])){width:min(92cqw,1300px)}
+ #xflight:not(.is-watch) .fx-impact>canvas{position:absolute;left:1.6%;top:3%;width:49.6%;height:93%;opacity:.94}
+ #xflight:not(.is-watch) .fx-impact .fx-pulse{width:52%;inset:0 auto 0 0}
+ #xflight:not(.is-watch) .fx-impact .fx-ink{left:50%;right:3%;top:11%;width:46%;height:68%;background:transparent}
+ #xflight:not(.is-watch) .fx-impact .fx-lines{left:52.4%;width:44%;top:12%;height:65%;mask-image:linear-gradient(transparent,#0009 20%,black 38% 62%,#0009 80%,transparent)}
+ #xflight:not(.is-watch) .fx-lines button{justify-content:flex-start;transform-origin:4% 50%;padding:0 1.7%;text-align:left;
+   font-size:clamp(16px,min(2.48cqw,4.2vh),43px);font-weight:630;line-height:1.16;opacity:.42;letter-spacing:-.02em}
+ #xflight:not(.is-watch) .fx-lines button[data-size=medium]{font-size:clamp(14px,1.91cqw,30px)}
+ #xflight:not(.is-watch) .fx-lines button[data-size=small]{font-size:clamp(12px,1.49cqw,24px)}
+ #xflight:not(.is-watch) .fx-lines button[aria-current=true]{font-weight:730;opacity:1;scale:1.075}
+ #xflight:not(.is-watch) .fx-lines button:is(:hover,.peek){opacity:1}
+ #xflight:not(.is-watch) .fx-lines button[aria-hidden=true]{opacity:0}
+ #xflight:not(.is-watch) .fx-lines button:active{scale:.97}
+ #xflight:not(.is-watch) .fx-lines button span{max-width:91%;text-wrap:pretty}
+ #xflight:not(.is-watch) .fx-lyrics-tools{width:46%;max-width:46%;top:77.8%;left:52.9%;translate:none;justify-content:flex-start;gap:6px;transform:translateY(-50%)}
+ #xflight:not(.is-watch) .fx-lyrics-tools:has(.fx-pick-lyrics:not([hidden])) .fx-lyric-note{width:100%;font-size:12px}
+ #xflight:not(.is-watch) .fx-lyrics-tools:has(.fx-pick-lyrics:not([hidden])){top:75.5%}
+ #xflight:not(.is-watch) .fx-lyrics-tools button{font-size:clamp(11px,1.05cqw,15px);padding:4px .8cqw}
+}
+@container(min-width:610px) and (max-width:810px){
+ #xflight:not(.is-watch) .fx-bar .fx-visual{display:none}
+ #xflight:not(.is-watch) .fx-lyrics-tools .fx-pick-lyrics{display:none}
+}
+
+/* Single-line lyric stage. The two layouts share a clock, a seek target and one GPU buffer. */
+#xflight.is-watch .fx-lyrics-tools .fx-layout{display:none}
+#xflight.is-cinema:not(.is-watch) .fx-impact{
+  background:radial-gradient(ellipse 61% 84% at 50% 46%,#030c164f 2%,#030b13b0 64%,#010711db)
+}
+#xflight.is-cinema:not(.is-watch) .fx-impact>canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.94}
+#xflight.is-cinema:not(.is-watch) .fx-impact .fx-pulse{width:100%;inset:0}
+#xflight.is-cinema:not(.is-watch) .fx-impact .fx-ink{inset:12% 9% auto;width:82%;height:67%;background:radial-gradient(ellipse,#02091255,transparent 70%)}
+#xflight.is-cinema:not(.is-watch) .fx-impact.writing>canvas{opacity:.58}
+#xflight.is-cinema:not(.is-watch) .fx-impact.has-lyrics::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 47% 18% at 50% 46%,#00081480,#00061627 64%,transparent)
+}
+#xflight.is-cinema:not(.is-watch) .fx-impact .fx-lines{
+  left:3%;top:17%;width:94%;height:58%;mask-image:none;-webkit-mask-image:none;overflow:visible
+}
+#xflight.is-cinema:not(.is-watch) .fx-lines>div{display:flex;align-items:center;justify-content:center}
+#xflight.is-cinema:not(.is-watch) .fx-lines button:not([data-distance="0"]){display:none}
+#xflight.is-cinema:not(.is-watch) .fx-lines button[data-distance="0"]{
+  position:relative;justify-content:center;text-align:center;transform-origin:center;scale:1;
+  max-height:94%;height:auto;min-height:54px;width:100%;padding:1% 1.8%;font-weight:785;
+  font-size:clamp(16px,min(var(--line-size,5cqw),8svh),95px);line-height:1.23;letter-spacing:-.027em;
+  opacity:.58;transition:opacity .27s,scale .26s
+}
+#xflight.is-cinema:not(.is-watch) .fx-lines button[data-distance="0"]:is([aria-current],.peek){opacity:1}
+#xflight.is-cinema:not(.is-watch) .fx-lines button[data-distance="0"]:active{scale:.975}
+#xflight.is-cinema:not(.is-watch) .fx-lines button span{max-width:100%;text-wrap:balance;overflow-wrap:anywhere;
+  text-shadow:0 2px 10px #00132340,0 0 29px #030d1d48;max-height:32svh;overflow:auto;scrollbar-width:none}
+#xflight.is-cinema:not(.is-watch) .fx-lines button[aria-current=true] span{
+  background:linear-gradient(97deg,#fff 0%,#fff calc(var(--sung,0%) - 5%),#def9ffe8 calc(var(--sung,0%) + 6%),#e5f3fade);
+  background-clip:text;-webkit-background-clip:text;color:transparent
+}
+#xflight.is-cinema:not(.is-watch) .fx-lines button .fx-departing{
+  position:absolute;inset:auto 1.8%;pointer-events:none;background:none;color:#fff
+}
+#xflight.is-cinema.in-impact:not(.is-watch) .fx-lyrics-tools{
+  width:96%;max-width:96%;left:50%;top:79%;translate:-50% -50%;transform:none;
+  justify-content:center;gap:7px;row-gap:5px
+}
+#xflight.is-cinema:not(.is-watch) .fx-lyrics-tools button{border-color:#ffffff1a;font-size:clamp(11px,.95cqw,14px)}
+#xflight.is-cinema:not(.is-watch) .fx-lyrics-tools .fx-lyric-note{width:auto;text-align:center}
+#xflight.is-cinema:not(.is-watch) .fx-impact:not(.has-lyrics)+.fx-lyrics-tools{top:76%}
+#xflight.is-cinema:not(.is-watch) .fx-impact:not(.has-lyrics)+.fx-lyrics-tools .fx-lyric-note{width:100%}
+#xflight.is-cinema:not(.is-watch) .fx-impact.reading .fx-lines button.peek:not([aria-current])::before{
+  position:absolute;content:attr(title);font-size:clamp(12px,1.32cqw,18px);letter-spacing:.03em;
+  top:-1.7em;font-weight:550;opacity:.88;font-variant-numeric:tabular-nums
+}
+#xflight.is-cinema.in-impact:not(.is-watch) .fx-browse .fx-bar{
+  bottom:4%;background:linear-gradient(147deg,#effdff17,transparent 44%,#c6e6ff10),#0f182751;
+  box-shadow:inset 0 1px 1px #efffff63,inset 0 0 0 1px #e1efff26,0 12px 38px #0003;
+}
+#xflight.is-cinema.in-impact:not(.is-watch) .fx-bar .fx-toggle{background:#ffffff21;box-shadow:inset 0 0 0 1px #ffffff24}
+#xflight.is-cinema.in-impact:not(.is-watch) .fx-bar .fx-toggle:hover{background:#ffffff36}
+#xflight.is-cinema:not(.is-watch) .fx-dj-track input{--rail:2px}
+#xflight.is-cinema:not(.is-watch) .fx-dj-track input:hover{--rail:4px}
+#xflight.is-cinema.in-impact:not(.is-watch) .fx-bar .fx-lyric-toggle[aria-pressed=true]{color:#e0feff;background:#efffff20;box-shadow:none}
+#xflight.is-cinema.in-impact:not(.is-watch) .fx-bar .fx-visual{background:none;box-shadow:none;color:#fffc}
+@container (min-width:830px){
+  #xflight.is-cinema.in-impact:not(.is-watch) .fx-browse .fx-bar:has(.fx-visual){width:min(86cqw,1200px)}
+}
+@container (max-width:610px){
+  #xflight.is-cinema:not(.is-watch) .fx-lines button[data-distance="0"]{font-size:clamp(16px,calc(var(--line-size)*1.44),34px)}
+  #xflight.is-cinema.in-impact:not(.is-watch) .fx-lyrics-tools{top:75%}
+  #xflight.is-cinema.in-impact:not(.is-watch) .fx-impact:not(.has-lyrics)+.fx-lyrics-tools{top:70%}
+  #xflight.is-cinema.in-impact:not(.is-watch) .fx-browse .fx-bar{bottom:5%}
+}
+@media (prefers-reduced-motion:reduce){
+ #xflight.is-cinema:not(.is-watch) .fx-lines button[aria-current=true] span{background:none;color:white}
+}
+/* Preserve the original artwork on machines without a WebGL context. */
+#xflight:not(.is-watch) .fx-impact.still-art>canvas{
+  width:min(40%,39cqw);height:auto;aspect-ratio:1;left:26%;top:46%;translate:-50% -50%;
+  border-radius:5%;opacity:.83;box-shadow:0 10px 45px #0004
+}
+#xflight.is-cinema:not(.is-watch) .fx-impact.still-art>canvas{
+  width:min(70%,42cqw);left:50%;top:46%;height:auto;aspect-ratio:1;opacity:.53
+}
+@container(max-width:610px){
+ #xflight:not(.is-watch) .fx-impact.still-art>canvas{width:76%;left:50%;opacity:.38}
+ #xflight:not(.is-watch) .fx-lyrics-tools .fx-layout{font-size:0}
+ #xflight:not(.is-watch) .fx-lyrics-tools .fx-layout::before{content:'单句歌词';font-size:11px}
+ #xflight.is-cinema:not(.is-watch) .fx-lyrics-tools .fx-layout::before{content:'滚动歌词'}
+}
+
+/* Keep the sleeve intact while timed lyrics are unavailable or hidden. */
+#xflight .fx-impact:not(.has-lyrics)>canvas{visibility:hidden}
+#xflight .fx-impact .fx-original{
+  position:absolute;inset:13.5% 6% 18%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;gap:0;min-height:0;transition:transform .34s ease,opacity .3s
+}
+#xflight .fx-impact .fx-original-art{
+  position:relative;flex:none;height:73%;max-width:80cqw;aspect-ratio:1;border-radius:6.5%;
+  box-shadow:0 15px 44px #02060d4a,0 3px 9px #01030b29,inset 0 0 0 1px #ffffff22;
+  background-position:center;background-size:cover;display:grid;place-items:center;will-change:scale
+}
+#xflight .fx-original-art svg{width:29%;height:29%;opacity:.45}
+#xflight .fx-original-art.ready svg{visibility:hidden}
+#xflight .fx-impact .fx-original>strong,#xflight .fx-impact .fx-original>small{
+  position:static;display:block;left:auto;top:auto;translate:none;width:auto;max-width:95%;margin:0;
+  white-space:nowrap;text-overflow:ellipsis;overflow:hidden;line-height:1.33;letter-spacing:-.012em;
+  color:#fff;text-shadow:0 1px 10px #0002
+}
+#xflight .fx-impact .fx-original>strong{font-size:clamp(19px,min(2.33cqw,4svh),42px);font-weight:660;margin-top:clamp(14px,1.85cqw,32px)}
+#xflight .fx-impact .fx-original>small{font-size:clamp(14px,min(1.52cqw,2.6svh),26px);font-weight:440;margin-top:3px;color:#fffc}
+#xflight.in-impact .fx-impact.options-open .fx-original{transform:translateY(-6%) scale(.9);opacity:.65}
+#xflight.in-impact:not(.is-watch) .fx-impact.options-open+.fx-lyrics-tools{
+  left:50%;top:74%;translate:-50% -50%;transform:none;width:max-content;max-width:94%;
+  border-radius:22px;justify-content:center;background:#10151cbf;padding:13px;
+  border:1px solid #ffffff1f;box-shadow:0 15px 36px #0003;gap:6px;
+  -webkit-backdrop-filter:blur(32px) saturate(145%);backdrop-filter:blur(32px) saturate(145%)
+}
+#xflight.in-impact:not(.is-watch) .fx-impact.options-open+.fx-lyrics-tools .fx-lyric-note{
+   width:100%;text-align:center;font-size:12px;color:#fffd;padding-bottom:4px
+}
+#xflight.in-impact:not(.is-watch) .fx-impact.options-open+.fx-lyrics-tools button:not([hidden]){display:flex}
+#xflight.is-watch .fx-impact .fx-original{inset:16% 5% 23%}
+#xflight.is-watch .fx-impact .fx-original-art{height:68%}
+#xflight.is-watch .fx-impact .fx-original>strong{font-size:6.2cqw;margin-top:3.5cqw}
+#xflight.is-watch .fx-impact .fx-original>small{font-size:4.5cqw}
+#xflight.is-watch .fx-impact.options-open .fx-original{opacity:.26}
+#xflight.is-watch .fx-impact.options-open+.fx-lyrics-tools{top:57%;width:96%;flex-wrap:wrap}
+#xflight:not(.is-library):not(.is-watch) .fx-browse .fx-sleeve{top:41%;border-radius:6.3%}
+#xflight:not(.is-library):not(.is-watch) .fx-browse .fx-caption{top:74%;gap:.28cqw}
+#xflight:not(.is-library):not(.is-watch) .fx-browse .fx-mirror{opacity:.68}
+#xflight:not(.is-library):not(.is-watch) .fx-browse .fx-up,
+#xflight:not(.is-library):not(.is-watch) .fx-nav .fx-display,
+#xflight:not(.is-library):not(.is-watch) .fx-nav .fx-queue{
+  background:#ffffff0a;box-shadow:inset 0 0 0 1px #ffffff15;color:#ffffffe0;min-width:36px;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)
+}
+#xflight:not(.is-library):not(.is-watch) .fx-nav .fx-display{padding:0;width:38px;gap:0}
+#xflight:not(.is-library):not(.is-watch) .fx-nav .fx-display span{display:none}
+#xflight:not(.is-library):not(.is-watch) .fx-nav .fx-display:hover,#xflight:not(.is-library):not(.is-watch) .fx-nav .fx-queue:hover,
+#xflight:not(.is-library):not(.is-watch) .fx-browse .fx-up:hover{background-color:#ffffff20}
+#xflight:not(.is-library):not(.is-watch) .fx-browse .fx-listname{left:50%;gap:.62em}
+#xflight:not(.is-library):not(.is-watch) .fx-listname span{color:#ffffff96}
+@container(max-width:670px){
+  #xflight:not(.is-watch) .fx-impact .fx-original-art{height:auto;width:min(60cqw,285px)}
+  #xflight:not(.is-library):not(.is-watch) .fx-browse .fx-caption{top:73%}
+  #xflight:not(.is-library):not(.is-watch) .fx-nav .fx-display,#xflight:not(.is-library):not(.is-watch) .fx-nav .fx-queue{height:34px;min-height:34px;width:34px;min-width:34px}
+}
+
+/* Darken receding covers in place. The neighbouring sleeve must never show through. */
+#xflight:not(.is-library) .fx-sleeve .fx-puck .fx-cover:not(.fx-mirror){
+  background-size:var(--art-fill,cover)!important;background-position:var(--art-origin,center)!important
+}
+#xflight:not(.is-library) .fx-sleeve .fx-puck .fx-mirror{
+  background-size:var(--art-fill,100%) auto!important;background-position:center bottom!important
+}
+#xflight:not(.is-watch):not(.is-library) .fx-rack .fx-sleeve:not(.no-art) .fx-cover:before{
+  opacity:var(--shade,0);background:#030817;transition:none
+}
+#xflight:not(.is-watch):not(.is-library) .fx-rack .fx-sleeve.is-down:not(.no-art) .fx-cover:before{
+  opacity:calc(.13 + var(--shade,0))
+}

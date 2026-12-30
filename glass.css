@@ -1,0 +1,175 @@
+/* The material lives behind the UI. Album pixels and typography stay at full contrast. */
+body{background:#101823}
+body.fx-mac-glass,#xflight.flow-shell,#xflight .fx-outer,#xflight .fx-screen{background:transparent}
+#xflight{
+  --clarity:.76;
+  --alloy:linear-gradient(114deg,#4a566764 0%,#cad7e99e 12%,#f5fcffdf 18%,#9aaab98a 23%,#4d566770 40%,#717e8c5e 50%,#f2fbffd1 72%,#a9b6c592 79%,#49515d88 97%);
+  --glass-fill:linear-gradient(134deg,#fbfeff21,transparent 31% 68%,#e1f1ff12),
+    linear-gradient(176deg,#fff1,transparent 50%,#09111d14),rgba(20,28,40,calc(.61 - .51 * var(--clarity)));
+  --glass-edge:inset 0 1px 1px #ffffff70,inset 0 -1px 1px #f0fcff35,
+    inset 1px 0 1px #effbff28,inset -1px 0 .8px #f3faff21,
+    inset 0 0 8px #e4f6ff12,0 3px 9px #05112122,0 7px 22px #02061212;
+  --frost:blur(17px) saturate(146%);
+}
+#xflight .fx-screen .fx-browse,#xflight .fx-screen .fx-player{
+  background:rgba(13,20,30,calc(.94 - var(--clarity) * .71));
+  overflow:hidden
+}
+#xflight:not(.is-watch) .fx-browse,#xflight:not(.is-watch) .fx-player{
+  height:max(478px,58cqw,min(100svh,74cqw))
+}
+/* A single cover, scaled past the edges. Leave enough overscan for a clean blur. */
+#xflight .fx-frost{position:absolute;inset:0;z-index:-3;isolation:isolate;pointer-events:none;
+  opacity:calc(.29 + var(--clarity) * .63);overflow:hidden}
+#xflight .fx-wall{position:absolute;inset:-7%;contain:strict;
+  filter:blur(clamp(11px,2.05cqw,46px)) saturate(126%);transform:translateZ(0)}
+#xflight .fx-screen .fx-browse:before,#xflight .fx-player:before{
+  content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
+  background:linear-gradient(180deg,#0c111c66 0%,#1318211a 45%,#06091457 100%),
+    radial-gradient(ellipse 64% 93% at 50% 52%,#09112213,#02081645),
+    linear-gradient(122deg,#d6efff1c,transparent 45%,#c2dfff15);
+}
+#xflight .fx-screen .fx-player:before{
+  background:linear-gradient(100deg,#0a101b33,#090e1c76 64%,#06091283),linear-gradient(#060b1c42,transparent 35%,#070a1429)
+}
+#xflight .fx-silver{position:absolute;inset:0 -8%;z-index:-1;pointer-events:none;opacity:.79;
+  background:
+    radial-gradient(ellipse 70% 103% at 48% 115%,transparent 60%,#e0f0ff12 71%,#f8fdff30 76%,#b5cee918 79%,#0b122311 85%,transparent 95%),
+    radial-gradient(ellipse 55% 45% at 4% 0%,#dceeff4a,transparent 70%),
+    linear-gradient(122deg,transparent 8%,#e5f2ff1a 16%,#fff2 19%,transparent 27% 68%,#a7c4e411 77%,#f4fcff24 81%,transparent 90%);
+  transform:translateZ(0);contain:paint
+}
+#xflight:not(.is-library) .fx-silver{opacity:.33}
+#xflight .fx-browse .fx-rack:after{background:linear-gradient(90deg,#02061227,transparent 26% 74%,#02061227)}
+#xflight .fx-caption>*,#xflight .fx-listname,#xflight .fx-song,#xflight .fx-head strong{
+  text-shadow:0 1px 3px #040b1833,0 2px 23px #02060e50
+}
+#xflight.is-library .fx-subtitle{color:#ffffffd4}
+#xflight .fx-browse .fx-listname span{color:#ffffffcb}
+#xflight .fx-browse .fx-dial:before{
+  background:linear-gradient(165deg,#eefaff25,#b5cee809 13%,transparent 23%),radial-gradient(closest-side,#0b12250a 83%,#e6f5ff13 99%,#fff3);
+  box-shadow:inset 0 1px 1px #ffffff72,inset 0 3px 7px #edf8ff17;
+  mask-image:linear-gradient(#000,transparent 36%);-webkit-mask-image:linear-gradient(#000,transparent 36%)
+}
+#xflight .fx-dial:after{
+  content:"";position:absolute;inset:0;z-index:-1;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 275deg,transparent,#d7ebff0a 22deg,#f6feffd9 51deg,#d9e8fd38 71deg,#8193ac28 96deg,#fff8 121deg,#fff2 145deg,transparent 165deg);
+  -webkit-mask:radial-gradient(closest-side,transparent calc(100% - 1.6px),black calc(100% - 1.1px),transparent);
+  mask:radial-gradient(closest-side,transparent calc(100% - 1.6px),black calc(100% - 1.1px),transparent)
+}
+#xflight .fx-notches i{box-shadow:0 1px 4px #0c142455}
+#xflight .fx-dock,#xflight .fx-styles,#xflight .fx-display,#xflight .fx-picker,#xflight .fx-up,
+#xflight .fx-bar,#xflight .fx-head button,#xflight .fx-alert button{
+  border:0;background:var(--glass-fill);box-shadow:var(--glass-edge);
+  -webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost);color:white;
+  text-shadow:0 1px 4px #0207122b
+}
+#xflight .fx-dock,#xflight .fx-bar{
+  background:radial-gradient(ellipse 41% 112% at 16% -46%,#ffffff57,transparent 75%),
+    radial-gradient(ellipse 56% 88% at 77% 139%,#e3f2ff55,transparent 79%),var(--glass-fill);
+  box-shadow:var(--glass-edge),inset 0 0 2px 1px #f3fbff20,0 5px 15px #0508141a
+}
+#xflight .fx-dock:before,#xflight .fx-bar:before{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;padding:1.2px;
+  background:linear-gradient(123deg,#ffffff1c,#ffffffc2 10%,#ffffff06 24%,#ffffff2a 38%,transparent 62%,#fff2 74%,#fff9 88%,#fff1 98%);
+  -webkit-mask:linear-gradient(black,black) content-box,linear-gradient(black,black);
+  mask:linear-gradient(black,black) content-box,linear-gradient(black,black);
+  -webkit-mask-composite:xor;mask-composite:exclude
+}
+#xflight .fx-styles button{color:#ffffffc0}
+#xflight .fx-dock .fx-select,#xflight .fx-styles i{
+  background:linear-gradient(137deg,#ffffff2e,#e1efff16 52%,#f1f6ff25);
+  box-shadow:inset 0 1px .9px #fff4,inset 0 -1px 1px #e1f5ff22,0 1px 5px #111b2b10
+}
+#xflight .fx-dock .fx-select:hover,#xflight .fx-head button:hover,#xflight .fx-picker:hover,#xflight .fx-display:hover,#xflight .fx-up:hover{background-color:#eef8ff33}
+#xflight .fx-dock .fx-select.is-down{background-color:#ffffff49}
+#xflight .fx-dock button:focus-visible,#xflight .fx-styles button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+#xflight.is-library[data-shape=stack] .fx-puck:before,#xflight.is-library[data-shape=stack] .fx-puck:after{
+  background:var(--alloy);box-shadow:inset 0 1px 1px #ffffff72,inset 0 4px 7px #e4f5ff1a,0 2px 6px #090d141a
+}
+#xflight .fx-modes,#xflight .fx-tip{background:linear-gradient(135deg,#e3efff15,transparent 50%),#0f1621a9;
+  -webkit-backdrop-filter:blur(28px) saturate(150%);backdrop-filter:blur(28px) saturate(150%);
+  box-shadow:var(--glass-edge),0 10px 26px #0003;border:0}
+#xflight .fx-modes:has(.fx-tuning){max-height:min(445px,calc(100svh - 89px))}
+#xflight .fx-tuning input{accent-color:#d4e8ff}
+#xflight .fx-grid,#xflight .fx-songs{background:#111825a6;-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px)}
+#xflight .fx-alert{background:radial-gradient(ellipse 65% 66% at 46% 98%,#dcefff3b,transparent 81%),linear-gradient(135deg,#48546299,#111826ab 62%,#27354674)}
+#xflight .fx-alert button{padding:12px 24px}
+#xflight.is-watch .fx-wall{inset:-11%;filter:blur(4.2cqw) saturate(119%)}
+#xflight.is-watch .fx-frame{background:linear-gradient(131deg,#283241,#e4ecf1 12%,#586575 20%,#252932 35%,#0e1118 59%,#c4d5e4 80%,#536072 86%,#c1cbd5 95%,#4b5767)}
+#xflight.is-watch .fx-outer{background:radial-gradient(ellipse 74% 98% at 50% 39%,#919ba535,#121a26a8)}
+@container(max-width:625px){
+ #xflight:not(.is-watch) .fx-browse{height:clamp(436px,123cqw,650px)}
+ #xflight:not(.is-watch) .fx-player{height:auto;min-height:410px}
+ #xflight .fx-screen .fx-player:before{background:linear-gradient(#05091632,#080b1672 80%)}
+}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+ #xflight .fx-screen .fx-browse,#xflight .fx-screen .fx-player{background:#141b26}
+ #xflight .fx-frost{opacity:.27}
+ #xflight .fx-silver{display:none}
+ #xflight{--glass-fill:#212a38;--frost:none}
+ #xflight .fx-modes,#xflight .fx-tip,#xflight .fx-grid,#xflight .fx-songs{background:#151c26}
+}
+/* Background images are interpolated at the same instant as the front sleeves. */
+#xflight .fx-shift{position:absolute;top:-7%;left:-7%;width:114%;height:114%;z-index:2;
+  pointer-events:none;filter:blur(clamp(11px,2.05cqw,46px)) saturate(126%);transform:translateZ(0)}
+#xflight.is-watch .fx-shift{top:-11%;left:-11%;width:122%;height:122%;filter:blur(4.2cqw) saturate(119%)}
+#xflight .fx-modes .fx-sound{display:flex;justify-content:space-between;padding:0 12px;color:#fff}
+#xflight .fx-sound i{position:relative;width:34px;height:21px;background:#fff3;border-radius:18px;transition:background-color .18s}
+#xflight .fx-sound i:before{content:"";position:absolute;top:2px;left:2px;background:#fff;border-radius:50%;width:17px;height:17px;box-shadow:0 1px 3px #0002;transition:transform .21s cubic-bezier(.2,.75,.21,1)}
+#xflight .fx-sound[aria-checked=true] i{background:#30bd64}
+#xflight .fx-sound[aria-checked=true] i:before{transform:translateX(13px)}
+#xflight.is-entering .fx-browse,#xflight.is-entering .fx-nav{pointer-events:none}
+#xflight .fx-depth{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:-1;
+  background:radial-gradient(ellipse farthest-corner at var(--point,50% 48%),#f2f8ff0a 4%,#11192838 44%,#03061292)}
+#xflight.is-entering .fx-dial,#xflight.is-entering .fx-caption{opacity:.14;transition:opacity .15s ease-in}
+#xflight.is-library .fx-rack .fx-sleeve.is-down .fx-puck{transform:translateY(3px) scale(.915);box-shadow:0 2px 5px #0006}
+#xflight .fx-grid button i{transition:transform .21s cubic-bezier(.18,.7,.22,1.2)}
+#xflight .fx-grid button:active i{transform:scale(.91);transition-duration:.085s}
+@media(prefers-reduced-motion:reduce){
+ #xflight.is-library .fx-rack .fx-sleeve.is-down .fx-puck,#xflight .fx-grid button:active i{transform:none}
+}
+/* A side dial in the watch preview. The album and the label stay upright. */
+#xflight.is-watch .fx-dial{left:108%;top:51%;transform:translate(-50%,-50%) rotate(-90deg)}
+#xflight.is-watch .fx-dock{top:23%;width:87%;height:21%;flex-direction:row-reverse}
+#xflight.is-watch .fx-dock .fx-select svg{transform:rotate(90deg)}
+#xflight.is-watch .fx-dock .fx-ccw svg,#xflight.is-watch .fx-dock .fx-cw svg{transform:rotate(180deg)}
+#xflight.is-watch .fx-dock .fx-select{translate:var(--thumb,0px) 0;transition:translate .13s ease-out,transform .18s ease}
+#xflight.is-watch .fx-notches{transform:scaleX(-1)}
+#xflight.is-watch.is-library .fx-sleeve{left:39%}
+#xflight.is-watch.is-library .fx-caption{left:42%;width:74%}
+#xflight.is-watch.is-library .fx-dial{--diameter:72cqw}
+#xflight.is-watch.is-library .fx-rack:after{background:linear-gradient(90deg,transparent 57%,#09101c66 83%)}
+#xflight.is-watch.is-library .fx-sleeve{top:0}
+#xflight.is-watch .fx-sleeve .fx-mirror{display:none}
+#xflight.is-watch.is-library .fx-rack{mask-image:linear-gradient(transparent 1%,#0002 20%,#000 32% 79%,#0005 99%)}
+#xflight.is-watch:not(.is-library) .fx-rack{mask-image:linear-gradient(transparent 10%,#000 21% 62%,transparent 75%)}
+#xflight.is-watch:not(.is-library) .fx-sleeve{border-radius:11%}
+#xflight.is-watch:not(.is-library) .fx-rack:after{background:none}
+#xflight.is-watch .fx-crown{touch-action:none;cursor:ns-resize}
+#xflight.is-watch .fx-crown:after{content:"";position:absolute;inset:-7px -9px -7px 0}
+#xflight.is-watch .fx-crown:active{filter:brightness(1.35);translate:-1px 0}
+/* A clear middle picks up the artwork beneath the bar. */
+#xflight .fx-browse .fx-bar{
+  background:radial-gradient(ellipse 53% 145% at 9% -62%,#fff9,transparent 80%),
+    radial-gradient(ellipse 51% 100% at 83% 136%,#b2dbff73,transparent 85%),
+    linear-gradient(112deg,#edf4ff3b,#d2e4ff0a 29%,#ffffff21 56%,#c1d0ff0c 71%,#ebf9ff37),
+    linear-gradient(175deg,#12213524 7%,#0812266b 94%);
+  -webkit-backdrop-filter:blur(24px) saturate(175%);backdrop-filter:blur(24px) saturate(175%);
+  box-shadow:inset 0 1px 1px #fffc,inset 0 -1px 1px #e8f5ff66,inset 3px 1px 5px #e3faff30,0 10px 25px #0002;
+  transition:width .53s cubic-bezier(.2,.82,.18,1),max-width .53s cubic-bezier(.2,.82,.18,1),
+    translate .32s cubic-bezier(.22,.78,.18,1),opacity .25s ease
+}
+#xflight:not(.is-watch).bar-away .fx-browse .fx-bar:not(:hover):not(:active):not(:has(:focus-visible)){
+  opacity:0;translate:0 12px;pointer-events:auto
+}
+#xflight:not(.is-watch).bar-away .fx-impact.has-lyrics+.fx-lyrics-tools:not(:hover):not(:focus-within){
+  opacity:0;pointer-events:none
+}
+#xflight .fx-browse .fx-lyrics-tools{transition:opacity .25s ease}
+@media(prefers-reduced-transparency:reduce){
+ #xflight .fx-browse .fx-bar{background:#27303c;backdrop-filter:none}
+}
+@media(prefers-reduced-motion:reduce){
+ #xflight .fx-browse .fx-bar{transition:none}
+}
